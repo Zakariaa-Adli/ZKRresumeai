@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useShallow } from "zustand/react/shallow";
 import { useResumesStore } from "@/stores/resumes.store";
