@@ -68,10 +68,10 @@ export function ResumeShowcase({ className = "" }: { className?: string }) {
           </div>
         </div>
       </div>
-      {/* ATS-tested footer strip — ties the visual back to a real product claim */}
+      {/* Plain-text structure keeps exports readable by parsers and people. */}
       <div className="flex items-center gap-1.5 border-t border-slate-200 bg-slate-50 px-8 py-2.5 sm:px-10">
         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-        <span className="text-[11px] font-medium text-slate-500">Formatted to pass ATS parsing</span>
+        <span className="text-[11px] font-medium text-slate-500">Plain-text sections, clean PDF export</span>
       </div>
     </div>
   );

@@ -15,7 +15,7 @@ export function Footer() {
               <span className="text-lg font-bold tracking-tight">{APP_NAME}</span>
             </Link>
             <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
-              Build professional, ATS-optimized resumes in minutes with AI-powered writing assistance. Stand out from the crowd.
+              Build a clean, professional resume in your browser. Six layouts, local writing tools, and PDF, DOCX or JSON export — no account required.
             </p>
           </div>
           <div>

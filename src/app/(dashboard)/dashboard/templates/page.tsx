@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Check, Loader2 } from "lucide-react";
-import { TEMPLATES } from "@/constants";
-import { useCreateResume } from "@/hooks/use-resumes";
+import { Check } from "lucide-react";
+import { TEMPLATES } from "@/data/templates";
+import { useResumesActions } from "@/hooks/use-resumes";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -20,15 +20,14 @@ export default function TemplatesPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { toast } = useToast();
-  const createResume = useCreateResume();
+  const { createResume } = useResumesActions();
   const [selected, setSelected] = useState<string | null>(null);
   const [title, setTitle] = useState("");
 
   const selectedTemplate = TEMPLATES.find((t) => t.id === selected);
 
-  // Arriving from the public /templates gallery (?select=id) after
-  // registering/logging in — pick up right where the visitor left off
-  // instead of making them find the template again.
+  // Arriving from the public /templates gallery (?select=id) — pick up right
+  // where the visitor left off instead of making them find the template again.
   useEffect(() => {
     const preselect = searchParams.get("select");
     const match = TEMPLATES.find((t) => t.id === preselect);
@@ -40,15 +39,11 @@ export default function TemplatesPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function handleCreate() {
+  function handleCreate() {
     if (!selectedTemplate || !title.trim()) return;
-    try {
-      const resume = await createResume.mutateAsync({ title: title.trim(), templateId: selectedTemplate.id });
-      toast({ title: "Resume created", description: `Using the ${selectedTemplate.name} template.` });
-      router.push(`/resumes/${resume.id}`);
-    } catch (error) {
-      toast({ title: "Couldn't create resume", description: error instanceof Error ? error.message : undefined, variant: "destructive" });
-    }
+    const resume = createResume({ title: title.trim(), templateId: selectedTemplate.id });
+    toast({ title: "Resume created", description: `Using the ${selectedTemplate.name} template.` });
+    router.push(`/dashboard/resumes/${resume.id}`);
   }
 
   return (
@@ -105,8 +100,7 @@ export default function TemplatesPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setSelected(null)}>Cancel</Button>
-            <Button onClick={handleCreate} disabled={!title.trim() || createResume.isPending}>
-              {createResume.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            <Button onClick={handleCreate} disabled={!title.trim()}>
               Create Resume
             </Button>
           </DialogFooter>

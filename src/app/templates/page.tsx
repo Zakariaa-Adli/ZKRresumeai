@@ -13,22 +13,15 @@ import {
 } from "@/components/ui/dialog";
 import { AnimatedContainer } from "@/components/shared/animated-container";
 import { TemplatePreviewThumb } from "@/components/shared/template-preview";
-import { TEMPLATES, type ResumeTemplateDef } from "@/constants";
-import { useAuthStore } from "@/stores/auth.store";
+import { TEMPLATES, type ResumeTemplateDef } from "@/data/templates";
 
 const CATEGORIES = ["All", ...Array.from(new Set(TEMPLATES.map((t) => t.category)))];
 
 export default function PublicTemplatesPage() {
-  const { isAuthenticated } = useAuthStore();
   const [category, setCategory] = useState<string>("All");
   const [previewing, setPreviewing] = useState<ResumeTemplateDef | null>(null);
 
   const visible = category === "All" ? TEMPLATES : TEMPLATES.filter((t) => t.category === category);
-
-  function templateActionHref(template: ResumeTemplateDef) {
-    const destination = `/dashboard/templates?select=${template.id}`;
-    return isAuthenticated ? destination : `/register?callbackUrl=${encodeURIComponent(destination)}`;
-  }
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -45,8 +38,8 @@ export default function PublicTemplatesPage() {
             </AnimatedContainer>
             <AnimatedContainer delay={0.1}>
               <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                Every template is ATS-tested and fully editable. Preview the layout, then bring it
-                into the builder when you&apos;re ready.
+                Every template is fully editable and exports to PDF or DOCX. Preview the layout,
+                then bring it into the builder when you&apos;re ready.
               </p>
             </AnimatedContainer>
 
@@ -97,11 +90,13 @@ export default function PublicTemplatesPage() {
                       </div>
                       <p className="text-sm text-muted-foreground flex-1">{template.description}</p>
                       <div className="flex items-center gap-2 pt-1">
-                        <Button variant="outline" size="sm" className="flex-1" onClick={() => setPreviewing(template)}>
-                          <Eye className="mr-1.5 h-3.5 w-3.5" /> Preview
+                        <Button variant="outline" size="sm" className="flex-1" asChild>
+                          <Link href={`/templates/${template.id}`}>
+                            <Eye className="mr-1.5 h-3.5 w-3.5" /> Details
+                          </Link>
                         </Button>
                         <Button size="sm" className="flex-1" asChild>
-                          <Link href={templateActionHref(template)}>
+                          <Link href={`/dashboard/templates?select=${template.id}`}>
                             Use this <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
                           </Link>
                         </Button>
@@ -134,15 +129,10 @@ export default function PublicTemplatesPage() {
               </div>
               <p className="text-sm text-muted-foreground">{previewing.description}</p>
               <Button asChild className="w-full">
-                <Link href={templateActionHref(previewing)}>
+                <Link href={`/dashboard/templates?select=${previewing.id}`}>
                   Use this template <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
                 </Link>
               </Button>
-              {!isAuthenticated && (
-                <p className="text-xs text-center text-muted-foreground">
-                  Free to start — no credit card required.
-                </p>
-              )}
             </>
           )}
         </DialogContent>

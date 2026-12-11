@@ -39,7 +39,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ fontSize: 56, fontWeight: 700, color: "white" }}>{APP_NAME}</div>
         <div style={{ fontSize: 28, color: "#9ca3af", marginTop: 16 }}>
-          Build Professional Resumes with AI
+          Build a Professional Resume in Your Browser
         </div>
       </div>
     ),

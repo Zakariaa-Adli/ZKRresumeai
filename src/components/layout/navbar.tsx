@@ -4,21 +4,19 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Menu, UserPlus, Sparkles } from "lucide-react";
+import { Menu, LayoutDashboard, Shield } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { useAuthStore } from "@/stores/auth.store";
-import { APP_NAME, PUBLIC_NAV_LINKS, DASHBOARD_NAV_LINKS } from "@/constants";
+import { APP_NAME, PUBLIC_NAV_LINKS } from "@/constants";
 import { cn } from "@/lib/utils";
 
+/** Public marketing navbar. This is a demo — there is no real account system,
+ * so the call to action goes straight to the client or admin demo. */
 export function Navbar() {
   const pathname = usePathname();
-  const { isAuthenticated, user, logout } = useAuthStore();
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  const links = isAuthenticated ? DASHBOARD_NAV_LINKS : PUBLIC_NAV_LINKS;
 
   return (
     <motion.header
@@ -37,7 +35,7 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
-          {links.map((link) => (
+          {PUBLIC_NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -60,21 +58,14 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          {isAuthenticated ? (
-            <div className="hidden md:flex items-center gap-2">
-              <span className="text-sm text-muted-foreground truncate max-w-[120px]">{user?.name || user?.email}</span>
-              <Button variant="ghost" size="sm" onClick={() => logout()}>Log out</Button>
-            </div>
-          ) : (
-            <div className="hidden md:flex items-center gap-2">
-              <Button variant="ghost" size="sm" asChild>
-                <Link href="/login">Log in</Link>
-              </Button>
-              <Button size="sm" asChild>
-                <Link href="/register"><UserPlus className="mr-1.5 h-3.5 w-3.5" />Sign up</Link>
-              </Button>
-            </div>
-          )}
+          <div className="hidden md:flex items-center gap-2">
+            <Button variant="ghost" size="sm" asChild>
+              <Link href="/admin"><Shield className="mr-1.5 h-3.5 w-3.5" />Admin demo</Link>
+            </Button>
+            <Button size="sm" asChild>
+              <Link href="/dashboard"><LayoutDashboard className="mr-1.5 h-3.5 w-3.5" />Try the demo</Link>
+            </Button>
+          </div>
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
@@ -84,7 +75,7 @@ export function Navbar() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[280px]">
               <div className="flex flex-col gap-4 mt-8">
-                {links.map((link) => (
+                {PUBLIC_NAV_LINKS.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
@@ -97,33 +88,14 @@ export function Navbar() {
                     {link.label}
                   </Link>
                 ))}
-                {!isAuthenticated && (
-                  <div className="border-t pt-4 mt-2 flex flex-col gap-2">
-                    <Button variant="outline" asChild>
-                      <Link href="/login" onClick={() => setMobileOpen(false)}>Log in</Link>
-                    </Button>
-                    <Button asChild>
-                      <Link href="/register" onClick={() => setMobileOpen(false)}>Sign up</Link>
-                    </Button>
-                  </div>
-                )}
-                {isAuthenticated && (
-                  <div className="border-t pt-4 mt-2 space-y-3">
-                    <div className="flex items-center gap-1.5 text-sm text-muted-foreground px-3">
-                      <Sparkles className="h-3.5 w-3.5" />{user?.aiCredits ?? 0} AI credits
-                    </div>
-                    <Button
-                      variant="outline"
-                      className="w-full justify-start"
-                      onClick={() => {
-                        setMobileOpen(false);
-                        logout();
-                      }}
-                    >
-                      Log out
-                    </Button>
-                  </div>
-                )}
+                <div className="border-t pt-4 mt-2 flex flex-col gap-2">
+                  <Button variant="outline" asChild>
+                    <Link href="/admin" onClick={() => setMobileOpen(false)}>Admin demo</Link>
+                  </Button>
+                  <Button asChild>
+                    <Link href="/dashboard" onClick={() => setMobileOpen(false)}>Try the demo</Link>
+                  </Button>
+                </div>
               </div>
             </SheetContent>
           </Sheet>

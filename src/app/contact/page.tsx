@@ -29,23 +29,17 @@ export default function ContactPage() {
     defaultValues: { name: "", email: "", subject: "", message: "" },
   });
 
-  async function onSubmit(dto: ContactDto) {
+  async function onSubmit() {
     setIsLoading(true);
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(dto),
-      });
-      const json = await res.json();
-      if (!res.ok || !json.success) throw new Error(json.error || "Couldn't send your message.");
-      toast({ title: "Message sent!", description: "We'll get back to you soon." });
-      reset();
-    } catch (error) {
-      toast({ title: "Error", description: error instanceof Error ? error.message : undefined, variant: "destructive" });
-    } finally {
-      setIsLoading(false);
-    }
+    // Demo only: there is no backend, so nothing is transmitted and the
+    // message is not logged or stored anywhere.
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    toast({
+      title: "Demo form — nothing was sent",
+      description: "This build has no backend. Use the email or WhatsApp links below to reach us.",
+    });
+    reset();
+    setIsLoading(false);
   }
 
   return (

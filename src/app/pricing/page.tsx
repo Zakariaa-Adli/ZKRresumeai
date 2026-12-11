@@ -1,14 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { Check, Loader2 } from "lucide-react";
+import { Check } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
-import { useAuthStore } from "@/stores/auth.store";
 import { useToast } from "@/components/ui/use-toast";
 
 const freePlan = {
@@ -16,7 +13,7 @@ const freePlan = {
   price: "$0",
   period: "forever",
   description: "Everything you need to build a great first resume.",
-  features: ["1 active resume", "50 AI credits", "PDF, DOCX & JSON export", "6 premium templates", "ATS optimization"],
+  features: ["1 active resume", "Local writing tools", "PDF, DOCX & JSON export", "6 resume templates", "ATS keyword check"],
 };
 
 const proPlan = {
@@ -26,48 +23,21 @@ const proPlan = {
   description: "For active job seekers who want unlimited iterations.",
   features: [
     "Unlimited resumes",
-    "500 AI credits / month",
-    "Cover letter generator",
+    "All writing tools",
+    "Cover letter draft tool",
     "All templates & export formats",
     "Email support",
   ],
 };
 
 export default function PricingPage() {
-  const router = useRouter();
   const { toast } = useToast();
-  const { isAuthenticated, accessToken, user } = useAuthStore();
-  const [checkingOut, setCheckingOut] = useState(false);
 
-  const isPro = user?.plan === "PRO";
-
-  async function handleUpgrade() {
-    if (!isAuthenticated) {
-      router.push("/register?next=pricing");
-      return;
-    }
-
-    setCheckingOut(true);
-    try {
-      const res = await fetch("/api/billing/checkout", {
-        method: "POST",
-        headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
-        credentials: "include",
-      });
-      const json = await res.json();
-      if (!res.ok || !json.success) {
-        if (res.status === 501) {
-          toast({ title: "Billing not enabled yet", description: "This deployment hasn't configured Stripe. Sign up for free in the meantime." });
-          return;
-        }
-        throw new Error(json.error || "Couldn't start checkout.");
-      }
-      window.location.href = json.data.url;
-    } catch (error) {
-      toast({ title: "Checkout failed", description: error instanceof Error ? error.message : undefined, variant: "destructive" });
-    } finally {
-      setCheckingOut(false);
-    }
+  function handleUpgrade() {
+    toast({
+      title: "This is a demo",
+      description: "Billing isn't connected in this build — explore the dashboard for free instead.",
+    });
   }
 
   return (
@@ -80,7 +50,7 @@ export default function PricingPage() {
             <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/98 to-background/70" />
             <h1 className="relative text-3xl sm:text-4xl font-bold tracking-tight">Simple, honest pricing</h1>
             <p className="relative mt-3 text-muted-foreground max-w-lg">
-              Start free. Upgrade to Pro whenever unlimited resumes and a bigger AI credit pool are worth it to you.
+              This is a demo build — pricing below is illustrative and no payment is processed.
             </p>
           </div>
 
@@ -101,7 +71,7 @@ export default function PricingPage() {
                 ))}
               </ul>
               <Button className="w-full mt-8" variant="outline" asChild>
-                <Link href="/register">Get started free</Link>
+                <Link href="/dashboard">Try the demo</Link>
               </Button>
             </div>
 
@@ -123,15 +93,14 @@ export default function PricingPage() {
                   </li>
                 ))}
               </ul>
-              <Button className="w-full mt-8" onClick={handleUpgrade} disabled={checkingOut || isPro}>
-                {checkingOut && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                {isPro ? "Current plan" : "Upgrade to Pro"}
+              <Button className="w-full mt-8" onClick={handleUpgrade}>
+                Upgrade to Pro
               </Button>
             </div>
           </div>
 
           <p className="mt-6 text-xs text-muted-foreground">
-            Cancel anytime from your account settings. No trial period — Pro starts billing immediately at checkout.
+            This is a demo product. No account, payment, or subscription is created anywhere on this page.
           </p>
         </div>
       </main>

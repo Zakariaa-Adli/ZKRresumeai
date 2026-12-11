@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/theme-toggle";
 import { Toaster } from "@/components/ui/toaster";
-import { QueryProvider } from "@/components/shared/query-provider";
-import { AuthProvider } from "@/components/shared/auth-provider";
 import "./globals.css";
 
 // Inter carries body copy and UI chrome; Space Grotesk gives headings a
@@ -26,17 +24,17 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
   title: {
-    default: "ZKR Resume AI — Build Professional Resumes with AI",
-    template: "%s | ZKR Resume AI",
+    default: "ZKR Resume — Build a Professional Resume in Your Browser",
+    template: "%s | ZKR Resume",
   },
   description:
-    "Create stunning, ATS-optimized resumes in minutes with AI assistance. Stand out and land your dream job.",
+    "A browser-only resume builder: structured sections, six layouts, and PDF, DOCX and JSON export. No account required.",
   keywords: [
     "resume builder",
-    "AI resume",
+    "resume templates",
     "professional resume",
-    "ATS friendly",
-    "cover letter",
+    "PDF resume",
+    "DOCX resume",
     "career",
   ],
   authors: [{ name: "ZKR", url: "https://x.com/zkr_ad" }],
@@ -51,17 +49,17 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: process.env.NEXT_PUBLIC_APP_URL,
-    siteName: "ZKR Resume AI",
-    title: "ZKR Resume AI — Build Professional Resumes with AI",
+    siteName: "ZKR Resume",
+    title: "ZKR Resume — Build a Professional Resume in Your Browser",
     description:
-      "Create stunning, ATS-optimized resumes in minutes with AI assistance.",
-    images: [{ url: "/logo/zkr.jpg", width: 1170, height: 1166, alt: "ZKR Resume AI" }],
+      "Structured resume sections, six layouts, and PDF, DOCX and JSON export. No account required.",
+    images: [{ url: "/logo/zkr.jpg", width: 1170, height: 1166, alt: "ZKR Resume" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ZKR Resume AI — Build Professional Resumes with AI",
+    title: "ZKR Resume — Build a Professional Resume in Your Browser",
     description:
-      "Create stunning, ATS-optimized resumes in minutes with AI assistance.",
+      "Structured resume sections, six layouts, and PDF, DOCX and JSON export. No account required.",
     creator: "@zkr_ad",
     images: ["/logo/zkr.jpg"],
   },
@@ -83,12 +81,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-          <QueryProvider>
-            <AuthProvider>
-              {children}
-              <Toaster />
-            </AuthProvider>
-          </QueryProvider>
+          {children}
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

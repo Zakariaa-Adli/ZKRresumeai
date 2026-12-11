@@ -9,7 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { AnimatedContainer } from "@/components/shared/animated-container";
 import { TemplatePreviewThumb } from "@/components/shared/template-preview";
 import { ResumeShowcase } from "@/components/shared/resume-showcase";
-import { TEMPLATES } from "@/constants";
+import { TEMPLATES } from "@/data/templates";
 
 export default function HomePage() {
   return (
@@ -41,15 +41,15 @@ export default function HomePage() {
               </AnimatedContainer>
               <AnimatedContainer delay={0.2}>
                 <p className="mt-6 text-lg text-muted-foreground max-w-lg leading-relaxed">
-                  Structured content, ATS-tested formatting, and an AI writing assistant that
-                  tightens every line — so the resume you ship is as considered as the work it describes.
+                  Structured content, clean formatting, and built-in writing tools that suggest
+                  tighter phrasing — so the resume you ship is as considered as the work it describes.
                 </p>
               </AnimatedContainer>
               <AnimatedContainer delay={0.3}>
                 <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
                   <Button size="lg" className="h-12 px-8 text-base" asChild>
-                    <Link href="/register">
-                      Get Started Free <ArrowRight className="ml-2 h-4 w-4" />
+                    <Link href="/dashboard">
+                      Try the Demo <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
                   <Button size="lg" variant="outline" className="h-12 px-8 text-base bg-background/50 backdrop-blur-sm" asChild>
@@ -59,9 +59,9 @@ export default function HomePage() {
               </AnimatedContainer>
               <AnimatedContainer delay={0.45}>
                 <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-                  <div className="flex items-center gap-1.5"><Zap className="h-4 w-4 text-brand" />50 free AI credits</div>
-                  <div className="flex items-center gap-1.5"><FileText className="h-4 w-4" />6 premium templates</div>
-                  <div className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4" />ATS optimized</div>
+                  <div className="flex items-center gap-1.5"><Zap className="h-4 w-4 text-brand" />No account needed</div>
+                  <div className="flex items-center gap-1.5"><FileText className="h-4 w-4" />6 layout templates</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4" />PDF, DOCX &amp; JSON export</div>
                 </div>
               </AnimatedContainer>
             </div>
@@ -77,7 +77,7 @@ export default function HomePage() {
                   <ResumeShowcase className="rounded-lg" />
                   <div className="absolute -top-5 -left-5 hidden sm:flex items-center gap-2.5 rounded-lg border bg-card px-3.5 py-2.5 shadow-xl">
                     <Sparkles className="h-3.5 w-3.5 text-brand shrink-0" />
-                    <p className="text-xs text-muted-foreground">Written and tightened with AI, section by section</p>
+                    <p className="text-xs text-muted-foreground">Structured, quantified experience — section by section</p>
                   </div>
                 </div>
               </AnimatedContainer>
@@ -89,16 +89,16 @@ export default function HomePage() {
                     This is what a finished resume <span className="accent-text">actually looks like</span>
                   </h2>
                   <p className="mt-4 text-muted-foreground leading-relaxed max-w-lg">
-                    Not a mockup — the structure every resume you build goes through: a real header,
-                    quantified experience, and formatting that survives an ATS parser.
+                    A real header, quantified experience, and clean formatting you can export — the
+                    same structure every resume in the builder follows.
                   </p>
                 </AnimatedContainer>
 
                 <div className="space-y-8 border-t pt-8">
                   <AnimatedContainer delay={0.1}>
-                    <h3 className="font-semibold flex items-center gap-2"><Sparkles className="h-4 w-4 text-brand" />AI that edits, not autopilot</h3>
+                    <h3 className="font-semibold flex items-center gap-2"><Sparkles className="h-4 w-4 text-brand" />Writing tools that suggest, you decide</h3>
                     <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed max-w-md">
-                      Generate a summary or tighten a bullet point on demand — you review and copy in what you keep, nothing gets overwritten behind your back.
+                      Draft a summary or tighten a bullet point on demand. Everything runs locally in your browser, and nothing is overwritten — you copy in what you keep.
                     </p>
                   </AnimatedContainer>
                   <AnimatedContainer delay={0.15}>
@@ -108,9 +108,9 @@ export default function HomePage() {
                     </p>
                   </AnimatedContainer>
                   <AnimatedContainer delay={0.2}>
-                    <h3 className="font-semibold flex items-center gap-2"><Target className="h-4 w-4 text-brand" />Built to pass ATS parsing</h3>
+                    <h3 className="font-semibold flex items-center gap-2"><Target className="h-4 w-4 text-brand" />Clean structure by default</h3>
                     <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed max-w-md">
-                      Every template uses clean, parseable structure instead of graphics-heavy layouts that applicant tracking systems misread.
+                      Sections use plain text with predictable headings, so exports stay readable by parsers and by people. No graphics-only layouts.
                     </p>
                   </AnimatedContainer>
                 </div>
@@ -119,7 +119,7 @@ export default function HomePage() {
                   <div className="flex flex-wrap gap-x-8 gap-y-2 border-t pt-6 text-sm text-muted-foreground">
                     <span className="flex items-center gap-1.5"><Palette className="h-3.5 w-3.5" />6 templates</span>
                     <span className="flex items-center gap-1.5"><Download className="h-3.5 w-3.5" />PDF, DOCX &amp; JSON export</span>
-                    <span className="flex items-center gap-1.5"><Shield className="h-3.5 w-3.5" />Encrypted, one-click delete</span>
+                    <span className="flex items-center gap-1.5"><Shield className="h-3.5 w-3.5" />Stored only in your browser</span>
                   </div>
                 </AnimatedContainer>
               </div>
@@ -134,7 +134,7 @@ export default function HomePage() {
                 Templates for every <span className="accent-text">career stage</span>
               </h2>
               <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                Pick a starting point, then let the AI tools do the heavy lifting.
+                Pick a starting point, then make it yours.
               </p>
             </AnimatedContainer>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -167,11 +167,11 @@ export default function HomePage() {
                 Ready to build a resume that gets noticed?
               </h2>
               <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
-                Join for free — 50 AI credits included, no credit card required.
+                Explore the client dashboard and resume builder — no account required.
               </p>
               <Button size="lg" className="h-12 px-8 text-base" asChild>
-                <Link href="/register">
-                  Start Building Free <ArrowRight className="ml-2 h-4 w-4" />
+                <Link href="/dashboard">
+                  Try the Demo <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
             </AnimatedContainer>
