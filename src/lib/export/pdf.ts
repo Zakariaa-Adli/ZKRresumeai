@@ -1,2 +1,2 @@
-/** Compatibility shim: the PDF renderer lives in the portable engine. */
-export * from "@/engine/export/pdf";
+/** Compatibility shim: the PDF renderer lives in `@zkr/resume-engine`. */
+export * from "@zkr/resume-engine/export/pdf";

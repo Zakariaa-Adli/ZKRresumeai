@@ -1,2 +1,2 @@
-/** Compatibility shim: bidi helpers live in the portable engine. */
-export * from "@/engine/text/bidi";
+/** Compatibility shim: bidi helpers live in `@zkr/resume-engine`. */
+export * from "@zkr/resume-engine/text/bidi";

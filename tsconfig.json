@@ -24,6 +24,12 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@zkr/resume-engine": [
+        "./packages/resume-engine/src/index.ts"
+      ],
+      "@zkr/resume-engine/*": [
+        "./packages/resume-engine/src/*"
       ]
     },
     "target": "ES2017"

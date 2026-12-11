@@ -1,2 +1,2 @@
-/** Compatibility shim: plain-text rendering lives in the portable engine. */
-export * from "@/engine/plain-text";
+/** Compatibility shim: plain-text rendering lives in `@zkr/resume-engine`. */
+export * from "@zkr/resume-engine/plain-text";

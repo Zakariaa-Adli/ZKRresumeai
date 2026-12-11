@@ -9,7 +9,9 @@
     "lint": "next lint",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "engine:build": "npm --prefix packages/resume-engine run build",
+    "engine:type-check": "npm --prefix packages/resume-engine run type-check"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

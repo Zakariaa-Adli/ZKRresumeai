@@ -27,6 +27,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# standalone engine package
+/packages/*/dist/
+/packages/*/node_modules/
+
 # IDE
 .vscode/*
 !.vscode/extensions.json

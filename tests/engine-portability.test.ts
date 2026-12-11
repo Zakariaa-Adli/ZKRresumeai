@@ -2,9 +2,9 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
-import { documentToPlainText } from "@/engine/plain-text";
-import { normalizeResume } from "@/engine/model";
-import type { ResumeWithSections } from "@/engine/records";
+import { documentToPlainText } from "@zkr/resume-engine/plain-text";
+import { normalizeResume } from "@zkr/resume-engine/model";
+import type { ResumeWithSections } from "@zkr/resume-engine/records";
 
 /**
  * Guards the engine boundary: `src/engine` must stay usable from plain Node and
@@ -13,7 +13,7 @@ import type { ResumeWithSections } from "@/engine/records";
  * docx, fontkit) are allowed.
  */
 
-const ENGINE_DIR = join(process.cwd(), "src", "engine");
+const ENGINE_DIR = join(process.cwd(), "packages", "resume-engine", "src");
 
 function engineFiles(dir = ENGINE_DIR): string[] {
   return readdirSync(dir).flatMap((entry) => {
@@ -26,8 +26,8 @@ const FORBIDDEN_IMPORTS = [
   /from\s+["']next(\/|["'])/,
   /from\s+["']react(-\w+)?["']/,
   /from\s+["']zustand(\/|["'])/,
-  /from\s+["']@\/(app|components|stores|hooks|data|lib)\//,
-  /from\s+["']@\/types["']/,
+  /from\s+["']@\//,
+  /from\s+["']@zkr\/resume-engine/,
 ];
 
 const FORBIDDEN_GLOBALS = [
@@ -63,6 +63,24 @@ describe("resume engine portability", () => {
     expect(violations).toEqual([]);
   });
 
+  it("declares only engine dependencies in its package manifest", () => {
+    const manifest = JSON.parse(
+      readFileSync(join(process.cwd(), "packages", "resume-engine", "package.json"), "utf8")
+    ) as {
+      name: string;
+      main: string;
+      types: string;
+      dependencies: Record<string, string>;
+      exports: Record<string, unknown>;
+    };
+
+    expect(manifest.name).toBe("@zkr/resume-engine");
+    expect(manifest.main).toBe("./dist/index.js");
+    expect(manifest.types).toBe("./dist/index.d.ts");
+    expect(Object.keys(manifest.dependencies).sort()).toEqual(["@pdf-lib/fontkit", "docx", "pdf-lib"]);
+    expect(manifest.exports["."]).toBeDefined();
+  });
+
   it("runs in plain Node without the app", async () => {
     const resume: ResumeWithSections = {
       id: "portable",
@@ -83,7 +101,7 @@ describe("resume engine portability", () => {
     expect(text).toContain("Ada Lovelace");
     expect(text).toContain("Analytical engine pioneer.");
 
-    const engine = await import("@/engine/model");
+    const engine = await import("@zkr/resume-engine/model");
     expect(typeof engine.sanitizeText).toBe("function");
   });
 });

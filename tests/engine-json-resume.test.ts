@@ -6,9 +6,9 @@ import {
   normalizeJsonResume,
   parseJsonResume,
   type JsonResume,
-} from "@/engine/json-resume";
-import { normalizeResume } from "@/engine/model";
-import type { ResumeWithSections } from "@/engine/records";
+} from "@zkr/resume-engine/json-resume";
+import { normalizeResume } from "@zkr/resume-engine/model";
+import type { ResumeWithSections } from "@zkr/resume-engine/records";
 
 const appResume: Pick<ResumeWithSections, "title" | "templateId" | "data" | "sections"> = {
   title: "Ada Lovelace — Resume",

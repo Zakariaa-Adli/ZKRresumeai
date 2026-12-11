@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { atsOptimize, extractKeywords, scoreResume } from "@/engine/scoring";
+import { atsOptimize, extractKeywords, scoreResume } from "@zkr/resume-engine/scoring";
 import { atsOptimize as appAtsOptimize, scoreResume as appScoreResume } from "@/lib/ai-tools";
 
 describe("extractKeywords", () => {

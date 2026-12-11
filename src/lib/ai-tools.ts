@@ -7,8 +7,8 @@
  * keep as the demo's AI tools panel, running entirely in the browser.
  */
 
-export { atsOptimize, scoreResume } from "@/engine/scoring";
-export type { AtsOptimizeResult, ResumeScoreResult } from "@/engine/scoring";
+export { atsOptimize, scoreResume } from "@zkr/resume-engine/scoring";
+export type { AtsOptimizeResult, ResumeScoreResult } from "@zkr/resume-engine/scoring";
 
 function titleCase(word: string): string {
   return word.charAt(0).toUpperCase() + word.slice(1);

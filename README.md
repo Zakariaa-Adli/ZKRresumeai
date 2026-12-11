@@ -62,9 +62,9 @@ src/
   lib/                          app-facing helpers: ai-tools (writing tools), resume-export
                                 (browser download facade), plus compatibility shims that
                                 re-export the portable engine
-  engine/                       framework-independent resume engine (see engine/README.md):
-                                records, normalization, JSON Resume adapters, template themes,
-                                scoring, Arabic/bidi text, PDF + DOCX renderers, font embedding
+  packages/resume-engine/       standalone resume engine package: records, normalization,
+                                JSON Resume adapters, template themes, scoring, Arabic/bidi text,
+                                PDF + DOCX renderers, font embedding
 tests/                          vitest suites for the model, engine portability, exports, templates and store hooks
 public/fonts/                   Noto fonts embedded in PDFs (see LICENSE)
 ```

@@ -1,4 +1,4 @@
-import type { PdfFontBytes } from "@/engine/export/fonts";
+import type { PdfFontBytes } from "@zkr/resume-engine/export/fonts";
 
 /**
  * Browser font loader for PDF export.
@@ -9,10 +9,10 @@ import type { PdfFontBytes } from "@/engine/export/fonts";
  * when the document actually contains CJK text.
  */
 
-export { FONT_URLS, covers, embedFonts } from "@/engine/export/fonts";
-export type { EmbeddedFonts, PdfFontBytes } from "@/engine/export/fonts";
+export { FONT_URLS, covers, embedFonts } from "@zkr/resume-engine/export/fonts";
+export type { EmbeddedFonts, PdfFontBytes } from "@zkr/resume-engine/export/fonts";
 
-import { FONT_URLS } from "@/engine/export/fonts";
+import { FONT_URLS } from "@zkr/resume-engine/export/fonts";
 
 const cache = new Map<string, Promise<Uint8Array>>();
 

@@ -7,4 +7,4 @@ export type {
   ResumeStatus,
   ResumeWithSections,
   SectionType,
-} from "@/engine/records";
+} from "@zkr/resume-engine/records";

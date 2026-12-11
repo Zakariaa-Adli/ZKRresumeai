@@ -5,9 +5,20 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
-    },
+    alias: [
+      {
+        find: /^@zkr\/resume-engine$/,
+        replacement: fileURLToPath(new URL("./packages/resume-engine/src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@zkr\/resume-engine\/(.*)$/,
+        replacement: fileURLToPath(new URL("./packages/resume-engine/src/", import.meta.url)) + "$1",
+      },
+      {
+        find: /^@\//,
+        replacement: fileURLToPath(new URL("./src/", import.meta.url)),
+      },
+    ],
   },
   test: {
     environment: "jsdom",
