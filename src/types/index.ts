@@ -1,34 +1,10 @@
-export type SectionType =
-  | "PERSONAL_INFO"
-  | "SUMMARY"
-  | "EXPERIENCE"
-  | "EDUCATION"
-  | "SKILLS"
-  | "LANGUAGES"
-  | "PROJECTS"
-  | "CERTIFICATIONS"
-  | "AWARDS"
-  | "INTERESTS"
-  | "REFERENCES";
-
-export type ResumeStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
-
-export interface ResumeSectionData {
-  id: string;
-  type: SectionType;
-  title: string | null;
-  content: Record<string, unknown>;
-  order: number;
-}
-
-export interface ResumeWithSections {
-  id: string;
-  title: string;
-  templateId: string | null;
-  status: ResumeStatus;
-  isFavorite: boolean;
-  data: Record<string, unknown>;
-  createdAt: string;
-  updatedAt: string;
-  sections: ResumeSectionData[];
-}
+/**
+ * Resume record types are defined once, in the portable engine, and re-exported
+ * here so the application has a single stable import surface.
+ */
+export type {
+  ResumeSectionData,
+  ResumeStatus,
+  ResumeWithSections,
+  SectionType,
+} from "@/engine/records";
