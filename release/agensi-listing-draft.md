@@ -1,24 +1,28 @@
 # Agensi listing draft — ZKR Resume
 
-**Listing name:** Resume Validator & ATS Report
+**Listing name:** Offline Resume Builder & ATS Checker
 
-**Summary:** Validates, normalizes and analyses resumes in JSON Resume format, produces an honest ATS keyword report, and exports clean JSON or text. Optional PDF and DOCX output when the agent has the needed packages.
+**Summary:** An offline-first Resume/CV Skill that validates, structures, improves and analyses professional resumes, then exports them when your agent has the optional packages. Your facts stay local — no account, API key or upload.
 
 **What it does**
-1. Checks resume structure and produces a validation report.
-2. Normalizes JSON Resume or editor record JSON into portable data.
-3. Scores structure, impact and keyword match against a job description, with suggestions based only on the user's facts.
-4. Writes plain text or JSON Resume files; existing files are replaced only with an explicit `--force` after user confirmation.
-5. Optionally produces themed PDF or DOCX documents when the local environment supports them.
+1. Validates and normalizes resumes in JSON Resume format, or converts editor record JSON into portable data.
+2. Scores structure, impact and keyword match against a job description, and turns gaps into factual wording suggestions.
+3. Flattens resumes into clean text and exports valid JSON Resume, so other tools can consume the result.
+4. Writes themed PDF or DOCX documents when the agent has the optional packages; six template themes are available.
+5. Handles English, Arabic and Chinese resume text, with format-specific requirements stated up front.
 
-**Who it's for:** Job seekers, career coaches and recruiters who want a resume checked, analysed and reformatted locally, without accounts or API keys.
+**Quick start for buyers**
+1. Give the Skill your resume facts or an existing JSON Resume file, and a target job description when you have one.
+2. Supply the facts in the JSON Resume template, or ask the agent to draft one from them; the Skill validates the result and reports any errors.
+3. Ask for an ATS report and fact-preserving wording improvements. Every suggestion is labelled — your verified facts are never changed without your approval.
+4. Request text or JSON Resume output, or a PDF/DOCX file if the prerequisites below are met. Output paths are yours to choose; existing files are never overwritten unless you explicitly approve `--force`.
 
-**Supported workflows and formats:** validate, normalize, score against a job description, plain text, JSON Resume, and optional themed PDF or DOCX. English, Arabic and Chinese resume text is supported in validation, analysis, text and JSON; DOCX preserves Unicode for Word to shape.
+**What works offline:** validation, normalization, scoring, text and JSON Resume output need only Node.js 18+ and the Skill's text files. No network access, account, API key, server or installation is required for those workflows.
 
-**Works offline:** validation, normalization, scoring, text and JSON Resume need only Node.js 18+ and the delivered text files. No network access, account, API key, server or installation is required for these workflows.
+**Optional formats and prerequisites:** PDF needs `pdf-lib`, `@pdf-lib/fontkit` and a directory of Noto `.ttf` fonts you provide (including `NotoSansSC.ttf` for Chinese). DOCX needs only the `docx` package and no fonts. Agensi does not install packages or deliver fonts. If a dependency is missing, the Skill explains what is needed and writes no damaged file.
 
-**Requires for optional output:** PDF needs `pdf-lib`, `@pdf-lib/fontkit` and a user-provided directory of Noto `.ttf` fonts (including `NotoSansSC.ttf` for Chinese). DOCX needs only the `docx` package. Agensi does not install packages or deliver fonts; if they are missing, the skill reports the limitation instead of writing a damaged file.
+**Languages and templates:** Arabic and Chinese work fully in validation, analysis, text, JSON and DOCX. Arabic PDF uses local shaping; CJK PDF embeds the full Chinese font and is large. Six templates are available: modern, corporate, elegant, creative, executive and minimal.
 
-**Known limitations:** The ATS score is a transparent heuristic, not a guarantee of any result. No fonts are bundled. Arabic PDF uses local shaping; CJK PDFs are large. No claim of guaranteed interviews, employment, ATS success or compatibility with every agent.
+**Known limitations:** Scoring is a transparent heuristic, not a prediction of any employer's ATS. No guarantee of ATS success, interviews or employment. No promise of compatibility with every agent. No fonts are bundled.
 
-**Suggested price range (proposal only — not set, not published):** $5–$9 one-time.
+**Pricing recommendation (proposal only — not set, not published):** $7 one-time. Reasonable range: $5–$9. A resume check plus job-match analysis and clean exports is useful repeatedly, while the optional PDF/DOCX prerequisites justify a practical entry price rather than a premium one.

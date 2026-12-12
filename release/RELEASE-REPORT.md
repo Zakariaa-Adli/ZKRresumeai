@@ -69,3 +69,11 @@ All files are text (`.md`, `.mjs`, `.json`). No fonts, images, binaries, node_mo
 **Buyer-facing fixes:** SKILL.md now lists the exact Noto font files required for PDF, states that DOCX needs no fonts, and clarifies that Arabic and Chinese work fully outside PDF. The listing draft now separates offline workflows from optional-output requirements, states overwrite behaviour explicitly, and includes a price range as a proposal only.
 
 **Dependency review refinement:** installed Next.js `15.5.29` is already above the upper bound (`<=15.5.28`) of every direct Next.js advisory in the existing audit, so no Next upgrade was applied. The remaining aggregated `next` critical entry is driven by its transitive `postcss` finding; that affects build-time CSS processing, has no user-controlled CSS path in this static demo, and a clean fix would require a Next major upgrade or a dependency override — both deferred. `zod` (high, direct, client contact form) and `vitest` (critical, dev-only) require major upgrades; deferred for compatibility reasons. No dependency or lockfile changes were made in Phase 6.
+
+## Final listing and pricing review
+
+- **Final listing title:** Offline Resume Builder & ATS Checker. Chosen for plain words and search terms covering both resume preparation and ATS analysis.
+- **Copy changes:** added a buyer quick start, stated JSON Resume support and fact-preserving improvements explicitly, listed the six templates, and moved prerequisites and limitations before any purchase decision. No claims of guaranteed ATS results, interviews, employment, universal agent compatibility, or Agensi approval.
+- **Pricing recommendation:** $7 one-time (range $5–$9). The skill provides repeat use for validation, job-match analysis and clean exports, with zero ongoing cost; optional PDF/DOCX prerequisites keep expectations realistic, so a mid-range entry price is appropriate. Price was not configured, and nothing was published or submitted.
+- **Buyer limitations remain:** Node.js 18+ is required; PDF needs optional packages plus user-provided Noto fonts; DOCX needs an optional package but no fonts; no fonts are bundled; ATS scoring is heuristic.
+- **Release ZIP unchanged:** this review changed only listing/report text, not any buyer-delivered Skill file. The 14-file, 37,478-byte ZIP from Phase 6 remains the release candidate.
