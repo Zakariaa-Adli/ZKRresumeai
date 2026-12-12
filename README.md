@@ -1,6 +1,9 @@
-# ZKR Resume — Demo
+# ZKR Resume
 
-A UI-focused demo of a resume builder, built with Next.js 15 (App Router) and Tailwind CSS. This build has **no backend** — no database, no authentication, and no external API calls. Everything runs in the browser.
+A resume builder demo built with Next.js 15 (App Router) and Tailwind CSS, plus
+a portable resume engine, a Node CLI and a self-contained Agensi Skill. The
+website has **no backend** — no database, no authentication, and no external
+API calls. Everything there runs in the browser.
 
 ## What this is
 
@@ -10,6 +13,11 @@ Two demo experiences, sharing the same branding, components, and design system:
 2. **Admin demo** — a separate `/admin` section (overview stats, users table, template catalog) showing what an admin screen could look like. All admin data is static/mock — it is not connected to the client demo's local data.
 
 There is no login, no registration, no real user accounts, and no server-side persistence of any kind.
+
+Alongside the website, this repository also contains `packages/resume-engine/`
+(a framework-free engine), its Node CLI, and `skills/zkr-resume/` (the
+self-contained Agensi release candidate). Original work is proprietary; see
+`LICENSE`, `SECURITY.md`, `CHANGELOG.md` and `release/RELEASE-REPORT.md`.
 
 ## Tech stack
 
@@ -39,7 +47,7 @@ The app runs at `http://localhost:3000`. No environment variables, database, or 
 ```bash
 npm run lint        # ESLint — clean
 npm run type-check  # TypeScript — clean
-npm test            # Vitest — model, export, template and store regression tests
+npm test            # Vitest — engine, CLI, Agensi release, exports, templates and store tests
 npm run build       # Production build — all routes compile and prerender
 ```
 
@@ -81,9 +89,9 @@ src/
   lib/                          app-facing helpers: ai-tools (writing tools), resume-export
                                 (browser download facade), plus compatibility shims that
                                 re-export the portable engine
-  packages/resume-engine/       standalone resume engine package: records, normalization,
-                                JSON Resume adapters, template themes, scoring, Arabic/bidi text,
-                                PDF + DOCX renderers, font embedding
+packages/resume-engine/       standalone resume engine package: records, normalization,
+JSON Resume adapters, template themes, scoring, Arabic/bidi text,
+PDF + DOCX renderers, font embedding
 tests/                          vitest suites for the model, engine, CLI, Agensi release, exports and store hooks
 public/fonts/                   Noto fonts embedded in PDFs (see LICENSE)
 skills/zkr-resume/              self-contained, text-only Agensi skill (SKILL.md, scripts, lib, references, examples)
@@ -91,6 +99,17 @@ release/                        buyer-facing listing draft and release report
 scripts/                        release tooling (build skill bundles, package the ZIP)
 dist/                           generated release artifacts (git-ignored)
 ```
+
+## Documentation and policy
+
+- `LICENSE` — proprietary, all rights reserved for original ZKRresumeai work; third-party licences are respected.
+- `SECURITY.md` — private vulnerability reporting guidance.
+- `CHANGELOG.md` — shipped milestones from Git history.
+- `packages/resume-engine/README.md` — engine API and CLI reference.
+- `skills/zkr-resume/SKILL.md` — buyer-facing Agent Skill instructions.
+- `release/agensi-listing-draft.md` and `release/RELEASE-REPORT.md` — listing copy and release notes.
+
+A proprietary notice does not make a public repository private: anyone who can view it may read it. The notice states usage rights, not secrecy.
 
 ## Extending this into a real product
 

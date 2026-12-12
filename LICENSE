@@ -1,0 +1,33 @@
+Copyright (c) 2026 Zakariaa Adli. All rights reserved.
+
+## Original work
+
+The original source code, documentation, templates, tooling and Agensi Skill in
+this repository are proprietary. All rights are reserved. No licence is granted
+to use, copy, modify, publish, distribute, sublicense or sell any part of the
+original work without prior written permission from the copyright holder.
+
+This notice applies to original ZKRresumeai work only. It does not claim
+ownership of, and does not replace or override, the licences of third-party
+components.
+
+## Third-party components
+
+Third-party libraries, fonts and assets remain governed by their own licence
+terms. In particular:
+
+- Noto fonts in `public/fonts/` are licensed under the SIL Open Font License
+  Version 1.1; the full notice is in `public/fonts/LICENSE`.
+- npm dependencies are licensed under the terms declared in their own package
+  metadata and licence files (see `package-lock.json` and the installed
+  packages). They are not relicensed by this notice.
+
+Documents exported with the bundled fonts are not themselves covered by the
+font licence.
+
+## Public repository notice
+
+A proprietary licence does not make a public repository private or
+confidential. Anyone able to view a public repository may read its contents;
+this notice only states the legal terms for use and redistribution. It is not a
+confidentiality agreement and does not guarantee secrecy.

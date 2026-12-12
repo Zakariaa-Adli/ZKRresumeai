@@ -14,7 +14,12 @@
 
 # env files (never commit real secrets)
 .env
-.env*.local
+.env.*
+!.env.example
+
+# logs and test artifacts
+*.log
+coverage/
 
 # misc
 .DS_Store

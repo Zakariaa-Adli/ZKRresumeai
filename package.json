@@ -1,6 +1,13 @@
 {
   "name": "zkr-resume-ai",
   "version": "2.0.0",
+  "description": "Browser resume builder demo, portable resume engine, CLI and self-contained Agensi Skill.",
+  "author": "Zakariaa Adli",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zakariaa-Adli/ZKRresumeai.git"
+  },
   "private": true,
   "scripts": {
     "dev": "next dev",
