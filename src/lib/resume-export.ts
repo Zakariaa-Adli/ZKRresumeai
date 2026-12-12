@@ -2,6 +2,7 @@ import { buildResumeDocxBlob } from "@/lib/export/docx";
 import { loadPdfFontBytes } from "@/lib/export/fonts";
 import { buildResumePdf } from "@/lib/export/pdf";
 import { containsCjk, normalizeResume } from "@/lib/resume-model";
+import { appResumeToJsonResume } from "@zkr/resume-engine/json-resume";
 import type { ResumeWithSections } from "@/types";
 
 type ExportableResume = Pick<ResumeWithSections, "title" | "templateId" | "data" | "sections">;
@@ -35,22 +36,16 @@ function triggerDownload(blob: Blob, filename: string) {
   window.URL.revokeObjectURL(url);
 }
 
+/**
+ * JSON exports use the portable JSON Resume schema, not the editor's internal
+ * record shape, so downloads can be consumed by other tools and the CLI.
+ */
+export function buildResumeJsonText(resume: ExportableResume): string {
+  return `${JSON.stringify(appResumeToJsonResume(resume), null, 2)}\n`;
+}
+
 function buildResumeJsonBlob(resume: ExportableResume): Blob {
-  return new Blob(
-    [
-      JSON.stringify(
-        {
-          title: resume.title,
-          templateId: resume.templateId,
-          data: resume.data,
-          sections: resume.sections,
-        },
-        null,
-        2
-      ),
-    ],
-    { type: "application/json" }
-  );
+  return new Blob([buildResumeJsonText(resume)], { type: "application/json" });
 }
 
 /** Builds the requested export entirely in the browser and triggers a download. */

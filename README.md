@@ -21,6 +21,7 @@ There is no login, no registration, no real user accounts, and no server-side pe
 - **Exports:** `pdf-lib` (PDF) and `docx` (Word), built entirely client-side and downloaded via the browser
   - PDF embeds Noto fonts (`public/fonts/`, SIL OFL) with real Arabic shaping, Hebrew, and CJK support. Characters with no available glyph are replaced and reported as a warning. CJK PDFs embed the full Chinese font, so those files are noticeably larger (about 11 MB) than Latin-only exports.
   - DOCX uses real Word headings, bullet lists, right-aligned dates and RTL paragraphs; Word handles any Unicode text natively.
+  - JSON downloads are valid [JSON Resume](https://jsonresume.org/schema) documents, produced by the same engine used by the CLI and the Agent Skill.
 
 ## Running locally
 

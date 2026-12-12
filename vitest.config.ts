@@ -28,6 +28,7 @@ export default defineConfig({
       ["tests/resume-model.test.ts", "node"],
       ["tests/text-bidi.test.ts", "node"],
       ["tests/engine-*.test.ts", "node"],
+      ["tests/resume-export-json.test.ts", "node"],
     ],
     include: ["tests/**/*.test.{ts,tsx}"],
     reporters: ["default"],
