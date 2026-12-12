@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "engine:build": "npm --prefix packages/resume-engine run build",
     "engine:type-check": "npm --prefix packages/resume-engine run type-check",
-    "zkr-resume": "node packages/resume-engine/dist/cli.js"
+    "zkr-resume": "node packages/resume-engine/dist/cli.js",
+    "skill:build": "node scripts/build-agensi-skill.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

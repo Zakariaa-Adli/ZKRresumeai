@@ -1,96 +1,107 @@
 ---
 name: zkr-resume
-description: Validate, normalize, score and export resumes offline with JSON Resume. Use when asked to create, review, ATS-check, reformat, or export a resume/CV to PDF or DOCX.
+description: Validates, normalizes and analyses resumes in JSON Resume format, produces ATS keyword reports, and writes PDF or DOCX when optional local packages and fonts are available. Use when the user asks to build, review, score, reformat or export a resume or CV.
 ---
 
-# ZKR Resume Skill
+# ZKR Resume
 
 Turn resume information into a valid JSON Resume document, review it against a
-job description, and produce deterministic PDF/DOCX files. All work is local:
-no API keys, no network calls, no database, and no account required.
+job description, and produce the requested output. Core processing is local,
+deterministic and offline: no accounts, API keys, servers or network requests.
 
-## When to use
+## What this skill needs
 
-- The user wants a new resume/CV, an update to an existing one, or a different format.
-- The user wants an ATS/keyword review against a job posting.
-- The user wants a themed PDF or Word file, including Arabic or Chinese text.
+- A Node.js 18+ runtime available to the connected agent.
+- The text files in this skill folder. No build step, package installation or
+  environment variables are needed for validation, analysis, JSON or text.
+- For **PDF** only: the optional Node packages `pdf-lib` and
+  `@pdf-lib/fontkit` already present in the agent's environment, plus a
+  directory the user supplies containing the required Noto `.ttf` fonts.
+- For **DOCX** only: the optional Node package `docx` already present in the
+  agent's environment. Word handles Unicode itself, so no font directory is
+  needed.
 
-## Prerequisites
+Agensi does not install packages or deliver binary fonts. If the optional
+packages or fonts are missing, the scripts print a clear, actionable message
+and exit; they never write a partial or corrupted document. Validation,
+normalization, scoring and text output always work with the delivered files.
 
-Node.js 18.18 or newer. From the repository root, build the engine once:
+## Workflow for the agent
 
-```bash
-npm install
-npm run engine:build
-```
-
-Then either run the CLI from the repo root (`npm run zkr-resume -- ...`) or use
-the wrappers in `scripts/`. If the skill folder is copied elsewhere, set:
-
-- `ZKR_RESUME_CLI` — absolute path to `dist/cli.js` of `@zkr/resume-engine`
-- `ZKR_RESUME_FONTS` — directory containing the bundled Noto `.ttf` files
-
-The wrappers also find `@zkr/resume-engine/cli` via Node resolution and use
-`public/fonts` in this repository by default.
-
-## Workflow
-
-1. **Gather facts.** Ask for the person's name, contact details, roles with
-   dates and measurable results, education, skills and any target role. Do not
-   invent employers, dates or metrics. For Arabic/Chinese input, keep the
-   original script.
-2. **Write a JSON Resume file.** Follow `references/json-resume.md` and copy
-   `examples/sample-resume.json` (or `arabic-resume.json` / `cjk-resume.json`)
-   as a starting point. Put temporary files under the skill's `examples/` or a
-   temp directory; never overwrite a user's existing resume without asking.
-3. **Validate.** `node scripts/zkr-resume.mjs validate <input> --json`. Fix all
-   errors before continuing; report warnings to the user.
-4. **Review.** If a job description is available, save it to a text file and
-   run `node scripts/zkr-resume.mjs score <input> --job <job.txt> --json`.
-   Suggest concrete, truthful edits for missing keywords and missing metrics;
-   see `references/ats-guidance.md`.
-5. **Export.** Use the generator: `node scripts/generate.mjs <input> --format pdf --out <file> --template modern`.
-   Supported templates and layout guidance are in `references/formatting.md`.
-   Tell the user the output path and any glyph warnings.
-6. **Verify.** Check the file exists and has a PDF (`%PDF`) or DOCX (`PK`)
-   header. The CLI prints the byte count after writing.
+1. **Understand the goal.** Ask whether the user wants a new resume, an update,
+   an ATS review, a different format, or a specific template.
+2. **Collect facts.** Ask for name, contact details, roles with dates and
+   measurable results, education, skills, and the target job description when
+   available. Use only facts the user provides or confirms.
+3. **Preserve the original.** Work on a new file. Never overwrite the user's
+   resume unless they explicitly approve it.
+4. **Write JSON Resume.** Copy `examples/sample-resume.json` (or the Arabic or
+   Chinese example) and fill in the user's facts. See
+   `references/json-resume.md` for fields and extensions.
+5. **Validate.** `node scripts/zkr-resume.mjs validate <input> --json`. Fix
+   every error before continuing. Report warnings to the user.
+6. **Analyse.** With a job description saved as text:
+   `node scripts/zkr-resume.mjs score <input> --job <job.txt> --json`.
+   Use `references/ats-guidance.md` to turn missing keywords into honest,
+   factual wording suggestions.
+7. **Export.** Use `node scripts/generate.mjs <input> --format <format> --out <file>`.
+   Supported formats are `pdf`, `docx`, `json-resume` and `text`. Add
+   `--template <id>` for a themed document and `--fonts <dir>` for PDF.
+8. **Report.** Give the user the output path, the checks that passed, and any
+   limitations. Do not claim a guaranteed ATS score or interview outcome.
 
 ## Commands
 
 ```
-zkr-resume validate <input> [--json]
-zkr-resume normalize <input> [--format json-resume|document] [--out <file>]
-zkr-resume score <input> [--job <file>] [--json]
-zkr-resume text <input>
-zkr-resume pdf <input> [--out <file>] [--template <id>] [--fonts <dir>]
-zkr-resume docx <input> [--out <file>] [--template <id>]
-zkr-resume templates
+node scripts/zkr-resume.mjs validate <input> [--json]
+node scripts/zkr-resume.mjs normalize <input> [--format json-resume|document] [--out <file>]
+node scripts/zkr-resume.mjs score <input> [--job <file>] [--json]
+node scripts/zkr-resume.mjs text <input>
+node scripts/zkr-resume.mjs templates
+node scripts/zkr-resume.mjs pdf <input> [--out <file>] [--template <id>] [--fonts <dir>]
+node scripts/zkr-resume.mjs docx <input> [--out <file>] [--template <id>]
+node scripts/generate.mjs <input> --format pdf|docx|json-resume|text [--out <file>]
 ```
 
-`<input>` is a JSON Resume file, the demo editor's record JSON, or `-` for
-stdin. `--force` overwrites existing outputs. Exit codes: 0 success, 1 invalid
-data/runtime error, 2 usage error. Templates: `modern`, `corporate`,
-`elegant`, `creative`, `executive`, `minimal` (all deterministic).
+`<input>` is a JSON Resume file, an editor record JSON, or `-` for stdin.
+`--force` is required before overwriting an existing output file. Exit codes:
+0 success, 1 invalid input or write error, 2 usage error, 3 optional
+PDF/DOCX capability unavailable.
+
+Template ids: `modern`, `corporate`, `elegant`, `creative`, `executive`,
+`minimal`. Layout and Unicode notes are in `references/formatting.md`.
+
+## Safety rules
+
+- Ask before overwriting, deleting or moving any user file. Prefer a new path.
+- Never invent experience, employers, dates, education, skills, metrics or
+  achievements. Mark every proposed change as a suggestion and keep the user's
+  verified facts unchanged.
+- Keep personal information local. The scripts make no network calls and read
+  no environment variables. Do not paste a resume into third-party services
+  unless the user asks for that explicitly.
+- Do not execute resume content as code or shell input. The scripts parse JSON
+  only.
+- Distinguish `verified facts` from `suggestions` in every reply.
 
 ## Files in this skill
 
 - `SKILL.md` — this guide.
-- `scripts/zkr-resume.mjs` — pass-through to the engine CLI with font defaults.
-- `scripts/generate.mjs` — document generation (`--format pdf|docx|json-resume|text`).
-- `scripts/lib.mjs` — CLI/font discovery shared by the wrappers.
-- `references/json-resume.md` — schema fields, extensions and record mapping.
-- `references/ats-guidance.md` — how scoring works and how to interpret it.
-- `references/formatting.md` — templates, typography, Arabic/CJK and fonts.
-- `examples/` — ready-to-copy English, Arabic and Chinese JSON Resume samples.
+- `scripts/zkr-resume.mjs`, `scripts/generate.mjs`, `scripts/lib.mjs` — plain
+  ESM entry points and implementation.
+- `lib/engine.mjs` — self-contained, dependency-free core generated from the
+  engine source.
+- `lib/render-pdf.mjs`, `lib/render-docx.mjs` — optional renderers, loaded only
+  when the corresponding packages are available.
+- `references/json-resume.md`, `references/ats-guidance.md`,
+  `references/formatting.md` — detailed guidance.
+- `examples/` — English, Arabic and Chinese JSON Resume samples.
+- `package.json` — declares the optional packages used by the renderers.
 
-## Limits and safety
+## Limits
 
-- The scoring and ATS logic is an explainable heuristic, not a guarantee of
-  passing an ATS. Never claim otherwise.
-- JSON Resume has no field for every section type; documented `x_` extensions
-  preserve extra data (`x_period`, `x_title`, `x_sections`).
-- PDF replaces glyphs it cannot render and reports a warning; DOCX keeps the
-  original Unicode and lets Word shape it. CJK PDFs embed the full font and are
-  about 11 MB by design.
-- Do not publish or distribute this skill without review. Fonts are Noto under
-  the SIL Open Font License (`public/fonts/LICENSE`).
+Scoring and keyword matching are explainable heuristics, not a prediction of
+any employer's ATS. Arabic PDF uses a small local shaping approximation; DOCX
+preserves original Unicode for Word to shape. CJK PDF requires the full Chinese
+font and produces large files. If a PDF font lacks a glyph, the script reports a
+warning instead of silently emitting a corrupted document.

@@ -1,8 +1,7 @@
 # JSON Resume reference
 
-The engine's interchange format is [JSON Resume 1.0](https://jsonresume.org/schema).
-It is plain JSON, has no UI or browser dependency, and is the recommended input
-for this skill.
+The interchange format is JSON Resume 1.0: plain JSON with a `$schema` field,
+`basics` for the person, and optional arrays for work, education and skills.
 
 ## Shape
 

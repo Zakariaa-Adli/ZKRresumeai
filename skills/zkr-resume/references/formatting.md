@@ -39,9 +39,9 @@ that the renderer will draw.
 
 ## Fonts
 
-Fonts ship in `public/fonts/` under the SIL Open Font License (see `LICENSE`).
-The CLI resolves them in this order: `--fonts`, `ZKR_RESUME_FONTS` in the skill
-wrapper (or `ZKR_FONT_DIR` in the engine), `assets/fonts` in the package,
-`public/fonts` in the repository, then `public/fonts` in the current directory.
-For a standalone copy of the skill, copy the Noto `.ttf` files into
-`assets/fonts` or set the environment variable.
+No binary fonts are included in this skill. PDF export needs a directory you
+provide containing the required Noto `.ttf` files; the script checks each file
+and stops with a clear error if one is missing. It never guesses a system font,
+because a wrong font would silently drop glyphs. DOCX needs no fonts because
+Word shapes Unicode itself. Arabic PDF uses local presentation-form shaping;
+Chinese PDF embeds the full Chinese font and is therefore large.
