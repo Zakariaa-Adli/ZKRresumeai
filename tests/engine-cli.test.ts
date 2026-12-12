@@ -245,6 +245,29 @@ describe("standalone CLI", () => {
     expect(cjkRun.stderr).not.toContain("warning:");
   }, 120_000);
 
+  it("runs the skill wrappers against its bundled examples", () => {
+    const skill = path.join(REPO, "skills", "zkr-resume");
+    const example = path.join(skill, "examples", "sample-resume.json");
+    const options = { cwd: REPO, encoding: "utf8" as const, timeout: 120_000 };
+
+    const validation = spawnSync(
+      process.execPath,
+      [path.join(skill, "scripts", "zkr-resume.mjs"), "validate", example, "--json"],
+      options
+    );
+    expect(validation.status).toBe(0);
+    expect(JSON.parse(validation.stdout).valid).toBe(true);
+
+    const output = path.join(work, "skill.pdf");
+    const generated = spawnSync(
+      process.execPath,
+      [path.join(skill, "scripts", "generate.mjs"), example, "--format", "pdf", "--out", output],
+      options
+    );
+    expect(generated.status).toBe(0);
+    expect(readFileSync(output).subarray(0, 4).toString()).toBe("%PDF");
+  });
+
   it("refuses unknown templates, missing fonts and accidental overwrites", () => {
     const target = path.join(work, "guard.pdf");
     const unknown = run(["pdf", sample, "--out", target, "--template", "nope"]);

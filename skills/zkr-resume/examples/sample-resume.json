@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Ada Lovelace",
+    "label": "Analytical Engineer",
+    "email": "ada@example.com",
+    "phone": "+44 20 0000 0000",
+    "url": "ada.example.com",
+    "summary": "Wrote the first published algorithm while developing the Analytical Engine.",
+    "location": { "city": "London", "countryCode": "GB" },
+    "profiles": [{ "network": "LinkedIn", "url": "linkedin.com/in/ada" }]
+  },
+  "work": [
+    {
+      "name": "Analytical Engine Project",
+      "position": "Mathematician",
+      "startDate": "1842-01",
+      "endDate": "1843-12",
+      "summary": "Documented the engine and its capabilities.",
+      "highlights": [
+        "Wrote the first published algorithm",
+        "Translated and expanded Menabrea's notes"
+      ]
+    }
+  ],
+  "education": [
+    { "institution": "Private tuition", "area": "Mathematics", "studyType": "PhD", "endDate": "1840" }
+  ],
+  "skills": [
+    { "name": "Analysis", "keywords": ["Algorithms", "Mathematics"] },
+    { "name": "Technical writing" }
+  ],
+  "projects": [
+    { "name": "Engine notes", "description": "A detailed description of the engine.", "keywords": ["Computing"] }
+  ],
+  "meta": { "version": "v1.0.0" }
+}

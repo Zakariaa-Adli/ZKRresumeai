@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "张伟",
+    "label": "软件工程师",
+    "email": "zhang@example.com",
+    "phone": "+86 10 0000 0000",
+    "summary": "负责用户界面设计与原型系统研究，推动产品从想法到上线。",
+    "location": { "city": "北京", "countryCode": "CN" }
+  },
+  "work": [
+    {
+      "name": "科技有限公司",
+      "position": "高级工程师",
+      "startDate": "2020-01",
+      "summary": "主导用户界面设计系统的开发与维护。",
+      "highlights": ["用户增长百分之二十", "系统性能提升"]
+    }
+  ],
+  "education": [
+    { "institution": "清华大学", "area": "计算机科学", "studyType": "硕士", "endDate": "2019" }
+  ],
+  "skills": [
+    { "name": "用户界面设计" },
+    { "name": "原型系统" },
+    { "name": "前端开发" }
+  ],
+  "meta": { "version": "v1.0.0" }
+}

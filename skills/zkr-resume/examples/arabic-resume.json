@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "أحمد خالد",
+    "label": "مهندس برمجيات",
+    "email": "ahmad@example.com",
+    "phone": "+20 100 000 0000",
+    "summary": "مهندس برمجيات بخبرة في تطوير الويب وتصميم الأنظمة القابلة للتوسع.",
+    "location": { "city": "القاهرة", "countryCode": "EG" }
+  },
+  "work": [
+    {
+      "name": "شركة التقنية",
+      "position": "مهندس برمجيات أول",
+      "startDate": "2020-01",
+      "summary": "قاد فريق تطوير وبنى أنظمة قابلة للتوسع.",
+      "highlights": ["تحسين الأداء بنسبة 40%", "تصميم واجهة مستخدم"]
+    }
+  ],
+  "education": [
+    { "institution": "جامعة القاهرة", "area": "علوم الحاسب", "studyType": "بكالوريوس", "endDate": "2019" }
+  ],
+  "skills": [
+    { "name": "تطوير الويب" },
+    { "name": "الأنظمة الموزعة" },
+    { "name": "تصميم واجهات المستخدم" }
+  ],
+  "meta": { "version": "v1.0.0" }
+}
