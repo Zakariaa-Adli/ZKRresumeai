@@ -42,6 +42,21 @@ npm test            # Vitest — model, export, template and store regression te
 npm run build       # Production build — all routes compile and prerender
 ```
 
+## Standalone engine and CLI
+
+`packages/resume-engine` is an independent, framework-free package. It builds
+to CommonJS + type declarations and ships a `zkr-resume` CLI for validating,
+normalizing, scoring and exporting resumes offline (Arabic and CJK included):
+
+```bash
+npm run engine:build
+npm run zkr-resume -- validate resume.json --json
+npm run zkr-resume -- pdf resume.json --out cv.pdf --template elegant --fonts ./public/fonts
+```
+
+See `packages/resume-engine/README.md` for the full API and CLI reference. The
+`skills/zkr-resume/` folder wraps these commands as an Agent Skill.
+
 ## Project structure
 
 ```

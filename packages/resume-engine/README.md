@@ -18,6 +18,31 @@ npm run build      # tsc -> dist/ (CommonJS + .d.ts)
 `dist/` is generated and git-ignored. The repo root also exposes
 `npm run engine:build`.
 
+## CLI
+
+After building, `dist/cli.js` is runnable directly (and is the `zkr-resume`
+bin). From the repo root, `npm run zkr-resume -- <args>` does the same.
+
+```bash
+node dist/cli.js validate resume.json --json
+node dist/cli.js normalize resume.json --out normalized.json
+node dist/cli.js score resume.json --job job.txt --json
+node dist/cli.js pdf resume.json --out cv.pdf --template elegant --fonts ../../public/fonts
+node dist/cli.js docx resume.json --out cv.docx
+```
+
+`validate`, `normalize`, `score`, `text`, `pdf`, `docx` and `templates` are the
+available commands. Input is a JSON Resume file, the demo editor's record JSON,
+or `-` for stdin. `--out`, `--template`, `--fonts`, `--job`, `--format`,
+`--json` and `--force` are supported; exit codes are 0 (ok), 1 (invalid data or
+runtime error) and 2 (usage error).
+
+Font resolution order: `--fonts`, then `ZKR_FONT_DIR`, then `assets/fonts`
+inside this package, then `public/fonts` in the repository root, then
+`public/fonts` in the current directory. Pass `--fonts` explicitly when using
+the package outside this repository. CJK fonts are only read when the document
+contains CJK text.
+
 ## Pipeline
 
 ```

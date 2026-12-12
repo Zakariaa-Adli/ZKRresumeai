@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "engine:build": "npm --prefix packages/resume-engine run build",
-    "engine:type-check": "npm --prefix packages/resume-engine run type-check"
+    "engine:type-check": "npm --prefix packages/resume-engine run type-check",
+    "zkr-resume": "node packages/resume-engine/dist/cli.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

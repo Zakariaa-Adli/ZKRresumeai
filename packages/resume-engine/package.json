@@ -4,6 +4,9 @@
   "private": true,
   "description": "Portable, deterministic resume engine: normalization, JSON Resume, templates, scoring and PDF/DOCX export.",
   "type": "commonjs",
+  "bin": {
+    "zkr-resume": "./dist/cli.js"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
