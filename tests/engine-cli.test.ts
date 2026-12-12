@@ -261,7 +261,7 @@ describe("standalone CLI", () => {
     const output = path.join(work, "skill.pdf");
     const generated = spawnSync(
       process.execPath,
-      [path.join(skill, "scripts", "generate.mjs"), example, "--format", "pdf", "--out", output],
+      [path.join(skill, "scripts", "generate.mjs"), example, "--format", "pdf", "--out", output, "--fonts", FONTS],
       options
     );
     expect(generated.status).toBe(0);

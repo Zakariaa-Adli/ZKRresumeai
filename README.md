@@ -55,8 +55,11 @@ npm run zkr-resume -- validate resume.json --json
 npm run zkr-resume -- pdf resume.json --out cv.pdf --template elegant --fonts ./public/fonts
 ```
 
-See `packages/resume-engine/README.md` for the full API and CLI reference. The
-`skills/zkr-resume/` folder wraps these commands as an Agent Skill.
+See `packages/resume-engine/README.md` for the full API and CLI reference.
+`skills/zkr-resume/` is the self-contained Agensi release: its text-only scripts
+run the core workflows with no build step or dependencies. Release tooling lives
+in `scripts/`, buyer-facing docs in `release/`, and the local ZIP is written to
+the git-ignored `dist/` directory via `node scripts/package-agensi-skill.mjs`.
 
 ## Project structure
 
@@ -81,8 +84,12 @@ src/
   packages/resume-engine/       standalone resume engine package: records, normalization,
                                 JSON Resume adapters, template themes, scoring, Arabic/bidi text,
                                 PDF + DOCX renderers, font embedding
-tests/                          vitest suites for the model, engine portability, exports, templates and store hooks
+tests/                          vitest suites for the model, engine, CLI, Agensi release, exports and store hooks
 public/fonts/                   Noto fonts embedded in PDFs (see LICENSE)
+skills/zkr-resume/              self-contained, text-only Agensi skill (SKILL.md, scripts, lib, references, examples)
+release/                        buyer-facing listing draft and release report
+scripts/                        release tooling (build skill bundles, package the ZIP)
+dist/                           generated release artifacts (git-ignored)
 ```
 
 ## Extending this into a real product

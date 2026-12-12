@@ -41,7 +41,7 @@ All files are text (`.md`, `.mjs`, `.json`). No fonts, images, binaries, node_mo
 - Core commands run from an isolated copy containing only buyer-delivered files, with Node 18+ and no dependencies: validate, normalize, score, text and templates.
 - PDF and DOCX use dynamically loaded optional renderers. If `pdf-lib`, `docx` or `@pdf-lib/fontkit` are unavailable, the script exits with code 3 and an actionable message; it never writes a partial file.
 - PDF needs a user-supplied font directory with the required Noto `.ttf` files. System fonts are not guessed, because the wrong face can drop glyphs silently.
-- In a development environment with the optional packages and fonts present, PDF and DOCX generation, Arabic and CJK PDFs, and deterministic output were verified.
+- In a development environment with the optional packages and fonts present, PDF (including Arabic) and DOCX generation were verified against the delivered skill scripts. CJK PDF support was verified in earlier phases with the same renderer; the isolated buyer copy verifies Unicode handling for text/analysis and the honest fallback when fonts are absent.
 
 ## Security review of delivered scripts
 
