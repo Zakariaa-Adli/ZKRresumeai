@@ -61,3 +61,11 @@ All files are text (`.md`, `.mjs`, `.json`). No fonts, images, binaries, node_mo
 - Agensi Creator Mode, payout setup, pricing and the actual submission are intentionally untouched and require the creator's review and approval.
 - The automated scan and human review results are unknown until a real submission; this is a local release candidate only.
 - Buyers without the optional Node packages cannot produce PDF/DOCX; the listing states this plainly.
+
+## Phase 6 final review
+
+**Verdict:** ready for owner review as a local release candidate. No submission, publication, pricing, payout or Creator Mode changes were made.
+
+**Buyer-facing fixes:** SKILL.md now lists the exact Noto font files required for PDF, states that DOCX needs no fonts, and clarifies that Arabic and Chinese work fully outside PDF. The listing draft now separates offline workflows from optional-output requirements, states overwrite behaviour explicitly, and includes a price range as a proposal only.
+
+**Dependency review refinement:** installed Next.js `15.5.29` is already above the upper bound (`<=15.5.28`) of every direct Next.js advisory in the existing audit, so no Next upgrade was applied. The remaining aggregated `next` critical entry is driven by its transitive `postcss` finding; that affects build-time CSS processing, has no user-controlled CSS path in this static demo, and a clean fix would require a Next major upgrade or a dependency override — both deferred. `zod` (high, direct, client contact form) and `vitest` (critical, dev-only) require major upgrades; deferred for compatibility reasons. No dependency or lockfile changes were made in Phase 6.

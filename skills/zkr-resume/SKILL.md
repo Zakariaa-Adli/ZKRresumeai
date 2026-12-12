@@ -16,7 +16,11 @@ deterministic and offline: no accounts, API keys, servers or network requests.
   environment variables are needed for validation, analysis, JSON or text.
 - For **PDF** only: the optional Node packages `pdf-lib` and
   `@pdf-lib/fontkit` already present in the agent's environment, plus a
-  directory the user supplies containing the required Noto `.ttf` fonts.
+  directory the user supplies containing these Noto font files:
+  `NotoSans-Regular.ttf`, `NotoSans-Bold.ttf`, `NotoSerif-Regular.ttf`,
+  `NotoSerif-Bold.ttf`, `NotoSansArabic-Regular.ttf`,
+  `NotoSansArabic-Bold.ttf`, `NotoSansHebrew-Regular.ttf`, and
+  `NotoSansSC.ttf` for Chinese text.
 - For **DOCX** only: the optional Node package `docx` already present in the
   agent's environment. Word handles Unicode itself, so no font directory is
   needed.
@@ -101,7 +105,9 @@ Template ids: `modern`, `corporate`, `elegant`, `creative`, `executive`,
 ## Limits
 
 Scoring and keyword matching are explainable heuristics, not a prediction of
-any employer's ATS. Arabic PDF uses a small local shaping approximation; DOCX
-preserves original Unicode for Word to shape. CJK PDF requires the full Chinese
-font and produces large files. If a PDF font lacks a glyph, the script reports a
-warning instead of silently emitting a corrupted document.
+any employer's ATS. Arabic and Chinese text is handled in validation, scoring,
+JSON and DOCX; PDF needs the matching Noto fonts listed above. Arabic PDF uses
+a small local shaping approximation; DOCX preserves original Unicode for Word
+to shape. CJK PDF requires the full Chinese font and produces large files. If
+a PDF font lacks a glyph, the script reports a warning instead of silently
+emitting a corrupted document.
